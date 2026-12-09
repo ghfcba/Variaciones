@@ -11,4 +11,10 @@ public class PlayerModel {
     private int userId;
     private List<CardModel> hand;
 
+    public PlayerModel(List<CardModel> hand) {
+        this.hand = hand;
+    }
+
+    public PlayerModel() {
+    }
 }

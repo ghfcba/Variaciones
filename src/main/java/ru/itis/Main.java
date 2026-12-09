@@ -7,6 +7,7 @@ import ru.itis.variaciones.models.CardModel;
 import ru.itis.variaciones.models.PlayerModel;
 import ru.itis.variaciones.services.DeckService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -14,7 +15,7 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         DeckService deckService = new DeckService();
-        PlayerModel playerModel = new PlayerModel();
+        PlayerModel playerModel = new PlayerModel(new ArrayList<CardModel>());
         DeckModel deckModel = deckService.generateDeckStandard();
         deckService.shuffleDeck(deckModel);
         DeckModel trumped = deckService.createTrumpDeck();

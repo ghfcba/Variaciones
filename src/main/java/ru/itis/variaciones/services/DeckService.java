@@ -9,6 +9,7 @@ import ru.itis.variaciones.models.PlayerModel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Scanner;
 
 //Ты понимаешь, но ты не можешь писать
 
@@ -24,6 +25,7 @@ public class DeckService {
         }
         return new DeckModel(count, cards);
     }
+
     public DeckModel shuffleDeck(DeckModel deckModel){
         int num = deckModel.getCount();
         List<CardModel> cards = deckModel.getCards();
@@ -36,28 +38,61 @@ public class DeckService {
         deckModel.setCards(cards);
         return deckModel;
     }
+
     public boolean cardComparison(CardModel cardModel1, CardModel cardModel2){
         if (cardModel1.getSuit().equals(cardModel2.getSuit()) || cardModel1.getValue().equals(cardModel2.getValue())){
             return true;
         }
         return false;
     }
+
     public void addToTrumped(DeckModel trumpedCards, CardModel cardModel){
         trumpedCards.getCards().add(cardModel);
     }
+
     public void oneTurn(PlayerModel playerModel, DeckModel deck, DeckModel trumped){
-        CardModel cardModel = deck.getCards().get(0);
-        deck.getCards().remove(0);
-        addToTrumped(trumped, cardModel);
-        if(trumped.getCards().size()>1){
-            if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
-                playerModel.setHand(trumped.getCards());
-            }
+        if(playerModel.getHand().size()>0){
+            handTurn(trumped,playerModel);
         }else{
-            return;
+            CardModel cardModel = deck.getCards().get(0);
+            deck.getCards().remove(0);
+            addToTrumped(trumped, cardModel);
+            System.out.println("БИТА ПОСЛЕ НАЧАЛА РАУНДА");
+            System.out.println(trumped);
+            if(trumped.getCards().size()>1){
+                if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
+                    List<CardModel> list = trumped.getCards();
+                    playerModel.setHand(list);
+                    trumped = createTrumpDeck();
+                    System.out.println("Бита после взятия");
+                    System.out.println(trumped);
+                }
+            }else{
+                return;
+            }
         }
     }
+
     public DeckModel createTrumpDeck(){
         return new DeckModel(0,new ArrayList<CardModel>());
+    }
+
+    public CardModel getCardByInd(PlayerModel playerModel){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Выберите карту от 1 до "+playerModel.getHand().size()+":");
+        int index = scanner.nextInt()-1;
+
+        System.out.println("CHOISE CARD");
+        System.out.println(playerModel.getHand().get(index));
+
+        return playerModel.getHand().get(index);
+    }
+
+    public void handTurn(DeckModel gameTrumped, PlayerModel playerModel){
+        CardModel cardModel = getCardByInd(playerModel);
+        addToTrumped(gameTrumped,cardModel);
+        List<CardModel> handPlayer = playerModel.getHand();
+        handPlayer.remove(cardModel);
+        playerModel.setHand(handPlayer);
     }
 }

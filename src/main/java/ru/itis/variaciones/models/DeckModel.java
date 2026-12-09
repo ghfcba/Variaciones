@@ -15,4 +15,10 @@ public class DeckModel {
         this.count = count;
         this.cards = cards;
     }
+
+    @Override
+    public String toString() {
+        System.out.println("DECK");
+        return cards.toString();
+    }
 }
