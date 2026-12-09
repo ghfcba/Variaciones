@@ -49,8 +49,15 @@ public class DeckService {
         CardModel cardModel = deck.getCards().get(0);
         deck.getCards().remove(0);
         addToTrumped(trumped, cardModel);
-        if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
-            playerModel.setHand(trumped.getCards());
+        if(trumped.getCards().size()>1){
+            if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
+                playerModel.setHand(trumped.getCards());
+            }
+        }else{
+            return;
         }
+    }
+    public DeckModel createTrumpDeck(){
+        return new DeckModel(0,new ArrayList<CardModel>());
     }
 }
