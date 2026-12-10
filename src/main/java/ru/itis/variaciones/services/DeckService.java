@@ -51,25 +51,23 @@ public class DeckService {
     }
 
     public void oneTurn(PlayerModel playerModel, DeckModel deck, DeckModel trumped){
+        System.out.println("LOG: TRUMP AFTER BEGINNING OF THE ROUND");
+        System.out.println(trumped);
         if(playerModel.getHand().size()>0){
             handTurn(trumped,playerModel);
         }else{
             CardModel cardModel = deck.getCards().get(0);
             deck.getCards().remove(0);
             addToTrumped(trumped, cardModel);
-            System.out.println("БИТА ПОСЛЕ НАЧАЛА РАУНДА");
-            System.out.println(trumped);
             if(trumped.getCards().size()>1){
                 if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
                     List<CardModel> list = trumped.getCards();
                     playerModel.setHand(new ArrayList<>(list));
                     trumped.setCards(new ArrayList<>());
                     trumped.setCount(0);
-                    System.out.println("Бита после взятия");
+                    System.out.println("LOG: TRUMP AFTER TOUCH");
                     System.out.println(trumped);
                 }
-            }else{
-                return;
             }
         }
     }
@@ -83,17 +81,26 @@ public class DeckService {
         System.out.println("Выберите карту от 1 до "+playerModel.getHand().size()+":");
         int index = scanner.nextInt()-1;
 
-        System.out.println("CHOISE CARD");
+        System.out.println("LOG: CHOISE CARD");
         System.out.println(playerModel.getHand().get(index));
 
         return playerModel.getHand().get(index);
     }
 
     public void handTurn(DeckModel gameTrumped, PlayerModel playerModel){
+        List<CardModel> handPlayer = playerModel.getHand();
+        System.out.println("LOG: PLAYER HAND:");
+        System.out.println(handPlayer);
         CardModel cardModel = getCardByInd(playerModel);
         addToTrumped(gameTrumped,cardModel);
-        List<CardModel> handPlayer = playerModel.getHand();
         handPlayer.remove(cardModel);
         playerModel.setHand(handPlayer);
+    }
+
+    public void round(List<PlayerModel> players, DeckModel deckModel, DeckModel trumped) {
+        for (PlayerModel player : players) {
+            System.out.println("LOG: TURN PLAYER NUMBER: "+ player.getUserId());
+            oneTurn(player, deckModel, trumped);
+        }
     }
 }

@@ -18,7 +18,6 @@ public class DeckModel {
 
     @Override
     public String toString() {
-        System.out.println("DECK");
         return cards.toString();
     }
 }

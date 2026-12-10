@@ -17,4 +17,9 @@ public class PlayerModel {
 
     public PlayerModel() {
     }
+
+    public PlayerModel(int userId, List<CardModel> hand) {
+        this.userId = userId;
+        this.hand = hand;
+    }
 }

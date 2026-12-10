@@ -8,6 +8,7 @@ import ru.itis.variaciones.models.PlayerModel;
 import ru.itis.variaciones.services.DeckService;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -15,17 +16,18 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         DeckService deckService = new DeckService();
-        PlayerModel playerModel = new PlayerModel(new ArrayList<CardModel>());
+        PlayerModel playerModel = new PlayerModel(1, new ArrayList<CardModel>());
+        PlayerModel player1 = new PlayerModel(2, new ArrayList<CardModel>());
         DeckModel deckModel = deckService.generateDeckStandard();
         deckService.shuffleDeck(deckModel);
         DeckModel trumped = deckService.createTrumpDeck();
-        deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());deckService.oneTurn(playerModel, deckModel,trumped);
-        System.out.println(playerModel.getHand());
+        List<PlayerModel> players = Arrays.asList(playerModel, player1);
+
+        deckService.round(players, deckModel, trumped);
+        deckService.round(players, deckModel, trumped);
+        deckService.round(players, deckModel, trumped);
+        deckService.round(players, deckModel, trumped);
+        deckService.round(players, deckModel, trumped);
+
     }
 }
