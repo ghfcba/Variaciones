@@ -10,16 +10,23 @@ import ru.itis.variaciones.models.CardModel;
 import ru.itis.variaciones.services.DeckService;
 import ru.itis.variaciones.services.UserService;
 
-@Getter
+
 public class ContextUtil {
-    DeckService deckService = new DeckService();
-    UserService userService = new UserService();
-    Scanner scanner = new Scanner(System.in);
-    Random random = new Random();
-    Map<String, Object> map = new HashMap<>(){{
+
+
+
+    private static  DeckService deckService = new DeckService();
+    private static UserService userService = new UserService();
+    private static Scanner scanner = new Scanner(System.in);
+    private static Random random = new Random();
+    private static Map<String, Object> map = new HashMap<>(){{
         put("deckService", deckService);
         put("userService", userService);
         put("scanner", scanner);
         put("random", random);
     }};
+
+    public static Map<String, Object> getMap() {
+        return map;
+    }
 }
