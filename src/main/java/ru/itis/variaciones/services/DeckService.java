@@ -26,6 +26,10 @@ public class DeckService {
         return new DeckModel(count, cards);
     }
 
+    public DeckModel generateDeckCustom(CardModel... cards) {
+        return new DeckModel(cards.length, new ArrayList<>(List.of(cards)));
+    }
+
     public DeckModel shuffleDeck(DeckModel deckModel){
         int num = deckModel.getCount();
         List<CardModel> cards = deckModel.getCards();
@@ -56,6 +60,7 @@ public class DeckService {
         if(playerModel.getHand().size()>0){
             handTurn(trumped,playerModel);
         }else{
+            //GO NAHYI PLEEEASEEEE
             CardModel cardModel = deck.getCards().get(0);
             deck.getCards().remove(0);
             addToTrumped(trumped, cardModel);
@@ -101,6 +106,41 @@ public class DeckService {
         for (PlayerModel player : players) {
             System.out.println("LOG: TURN PLAYER NUMBER: "+ player.getUserId());
             oneTurn(player, deckModel, trumped);
+        }
+    }
+
+    public boolean handsCheck(List<PlayerModel> players) {
+        List<Integer> freeHand = new ArrayList<>();
+
+        List<PlayerModel> playerForForEachEpta = new ArrayList<>(players);
+
+        for (PlayerModel player : playerForForEachEpta) {
+            if (player.getHand().size() == 0) {
+                freeHand.add(player.getUserId());
+                players.remove(player);
+            }
+        }
+        if (players.size() == freeHand.size()) {
+            return false;
+        } else if (freeHand.size() + 1 == players.size()) {
+            System.out.print("ПОБЕДИТЕЛИ ГОЛОДНЫХ ИГР:");
+            for (int id : freeHand) {
+                System.out.print(" " + id);
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    public void startGame (List<PlayerModel> players, DeckModel deck) {
+        boolean flag = true;
+        DeckModel trumpesDeck = createTrumpDeck();
+        while (flag) {
+            round(players, deck, trumpesDeck);
+            if (deck.getCards().size() == 0) {
+                flag = handsCheck(players);
+            }
         }
     }
 }

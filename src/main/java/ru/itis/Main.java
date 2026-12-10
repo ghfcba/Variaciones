@@ -23,11 +23,20 @@ public class Main {
         DeckModel trumped = deckService.createTrumpDeck();
         List<PlayerModel> players = Arrays.asList(playerModel, player1);
 
-        deckService.round(players, deckModel, trumped);
-        deckService.round(players, deckModel, trumped);
-        deckService.round(players, deckModel, trumped);
-        deckService.round(players, deckModel, trumped);
-        deckService.round(players, deckModel, trumped);
+
+        DeckModel deck = deckService.generateDeckCustom(
+                new CardModel(Suit.SPADES, Value.ACE),
+                new CardModel(Suit.HEARTS, Value.SEVEN),
+                new CardModel(Suit.HEARTS, Value.NINE)
+        );
+
+        List<CardModel> cards = deck.getCards();
+
+        for (CardModel card : cards) {
+            System.out.println(card);
+        }
+
+        deckService.startGame(players, deck);
 
     }
 }
