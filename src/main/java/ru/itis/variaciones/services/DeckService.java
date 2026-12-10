@@ -62,8 +62,9 @@ public class DeckService {
             if(trumped.getCards().size()>1){
                 if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
                     List<CardModel> list = trumped.getCards();
-                    playerModel.setHand(list);
-                    trumped = createTrumpDeck();
+                    playerModel.setHand(new ArrayList<>(list));
+                    trumped.setCards(new ArrayList<>());
+                    trumped.setCount(0);
                     System.out.println("Бита после взятия");
                     System.out.println(trumped);
                 }
