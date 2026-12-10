@@ -20,21 +20,16 @@ public class Main {
         PlayerModel player1 = new PlayerModel(2, new ArrayList<CardModel>());
         DeckModel deckModel = deckService.generateDeckStandard();
         deckService.shuffleDeck(deckModel);
-        DeckModel trumped = deckService.createTrumpDeck();
-        List<PlayerModel> players = Arrays.asList(playerModel, player1);
+        List<PlayerModel> players = new ArrayList<>();
+        players.add(playerModel);
+        players.add(player1);
 
 
         DeckModel deck = deckService.generateDeckCustom(
                 new CardModel(Suit.SPADES, Value.ACE),
                 new CardModel(Suit.HEARTS, Value.SEVEN),
-                new CardModel(Suit.HEARTS, Value.NINE)
+                new CardModel(Suit.SPADES, Value.NINE)
         );
-
-        List<CardModel> cards = deck.getCards();
-
-        for (CardModel card : cards) {
-            System.out.println(card);
-        }
 
         deckService.startGame(players, deck);
 

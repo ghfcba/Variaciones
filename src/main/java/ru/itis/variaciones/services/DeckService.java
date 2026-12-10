@@ -36,8 +36,9 @@ public class DeckService {
         Random random = new Random();
         for(int numb = num-1; numb >= 0; numb--){
             int rand = random.nextInt(0,num);
+            CardModel temp = cards.get(numb);
             cards.set(numb, cards.get(rand));
-            cards.set(rand, cards.get(numb));
+            cards.set(rand, temp);
         }
         deckModel.setCards(cards);
         return deckModel;
@@ -60,7 +61,9 @@ public class DeckService {
         if(playerModel.getHand().size()>0){
             handTurn(trumped,playerModel);
         }else{
-            //GO NAHYI PLEEEASEEEE
+            if (deck.getCards().size() == 0){
+                return;
+            }
             CardModel cardModel = deck.getCards().get(0);
             deck.getCards().remove(0);
             addToTrumped(trumped, cardModel);
@@ -117,10 +120,10 @@ public class DeckService {
         for (PlayerModel player : playerForForEachEpta) {
             if (player.getHand().size() == 0) {
                 freeHand.add(player.getUserId());
-                players.remove(player);
             }
         }
         if (players.size() == freeHand.size()) {
+            System.out.println("НИЧЬЯ");
             return false;
         } else if (freeHand.size() + 1 == players.size()) {
             System.out.print("ПОБЕДИТЕЛИ ГОЛОДНЫХ ИГР:");
@@ -136,8 +139,13 @@ public class DeckService {
     public void startGame (List<PlayerModel> players, DeckModel deck) {
         boolean flag = true;
         DeckModel trumpesDeck = createTrumpDeck();
+
+        int cnt = 1;
+
         while (flag) {
+            System.out.println("LOG: ROUND " + cnt);
             round(players, deck, trumpesDeck);
+            cnt++;
             if (deck.getCards().size() == 0) {
                 flag = handsCheck(players);
             }
