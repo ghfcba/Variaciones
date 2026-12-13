@@ -5,6 +5,7 @@ import ru.itis.variaciones.core.enums.Value;
 import ru.itis.variaciones.core.models.DeckModel;
 import ru.itis.variaciones.core.models.CardModel;
 import ru.itis.variaciones.core.models.PlayerModel;
+import ru.itis.variaciones.core.utils.ContextUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +46,7 @@ public class DeckService {
     public DeckModel shuffleDeck(DeckModel deckModel){
         int num = deckModel.getCount();
         List<CardModel> cards = deckModel.getCards();
-        Random random = new Random();
+        Random random = (Random) ContextUtil.getMap().get("random");
         for(int numb = num-1; numb >= 0; numb--){
             int rand = random.nextInt(0,num);
             CardModel temp = cards.get(numb);
@@ -67,37 +68,14 @@ public class DeckService {
         trumpedCards.getCards().add(cardModel);
     }
 
-    public void oneTurn(PlayerModel playerModel, DeckModel deck, DeckModel trumped){
-        System.out.println("LOG: TRUMP AFTER BEGINNING OF THE ROUND");
-        System.out.println(trumped);
-        if(playerModel.getHand().size()>0){
-            handTurn(trumped,playerModel);
-        }else{
-            if (deck.getCards().size() == 0){
-                return;
-            }
-            CardModel cardModel = deck.getCards().get(0);
-            deck.getCards().remove(0);
-            addToTrumped(trumped, cardModel);
-            if(trumped.getCards().size()>1){
-                if(cardComparison(trumped.getCards().get(trumped.getCards().size()-2), cardModel)) {
-                    List<CardModel> list = trumped.getCards();
-                    playerModel.setHand(new ArrayList<>(list));
-                    trumped.setCards(new ArrayList<>());
-                    trumped.setCount(0);
-                    System.out.println("LOG: TRUMP AFTER TOUCH");
-                    System.out.println(trumped);
-                }
-            }
-        }
-    }
+
 
     public DeckModel createTrumpDeck(){
         return new DeckModel(0,new ArrayList<CardModel>());
     }
 
     public CardModel getCardByInd(PlayerModel playerModel){
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = (Scanner) ContextUtil.getMap().get("scanner");
         System.out.println("Выберите карту от 1 до "+playerModel.getHand().size()+":");
         int index = scanner.nextInt()-1;
 
@@ -105,62 +83,5 @@ public class DeckService {
         System.out.println(playerModel.getHand().get(index));
 
         return playerModel.getHand().get(index);
-    }
-
-    public void handTurn(DeckModel gameTrumped, PlayerModel playerModel){
-        List<CardModel> handPlayer = playerModel.getHand();
-        System.out.println("LOG: PLAYER HAND:");
-        System.out.println(handPlayer);
-        CardModel cardModel = getCardByInd(playerModel);
-        addToTrumped(gameTrumped,cardModel);
-        handPlayer.remove(cardModel);
-        playerModel.setHand(handPlayer);
-    }
-
-    public void round(List<PlayerModel> players, DeckModel deckModel, DeckModel trumped) {
-        for (PlayerModel player : players) {
-            System.out.println("LOG: TURN PLAYER NUMBER: "+ player.getUserId());
-            oneTurn(player, deckModel, trumped);
-        }
-    }
-
-    public boolean handsCheck(List<PlayerModel> players) {
-        List<Integer> freeHand = new ArrayList<>();
-
-        List<PlayerModel> playerForForEachEpta = new ArrayList<>(players);
-
-        for (PlayerModel player : playerForForEachEpta) {
-            if (player.getHand().size() == 0) {
-                freeHand.add(player.getUserId());
-            }
-        }
-        if (players.size() == freeHand.size()) {
-            System.out.println("НИЧЬЯ");
-            return false;
-        } else if (freeHand.size() + 1 == players.size()) {
-            System.out.print("ПОБЕДИТЕЛИ ГОЛОДНЫХ ИГР:");
-            for (int id : freeHand) {
-                System.out.print(" " + id);
-            }
-            return false;
-        }
-
-        return true;
-    }
-
-    public void startGame (List<PlayerModel> players, DeckModel deck) {
-        boolean flag = true;
-        DeckModel trumpesDeck = createTrumpDeck();
-
-        int cnt = 1;
-
-        while (flag) {
-            System.out.println("LOG: ROUND " + cnt);
-            round(players, deck, trumpesDeck);
-            cnt++;
-            if (deck.getCards().size() == 0) {
-                flag = handsCheck(players);
-            }
-        }
     }
 }
