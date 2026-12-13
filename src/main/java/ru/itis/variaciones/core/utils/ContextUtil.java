@@ -1,14 +1,12 @@
-package ru.itis.variaciones.utils;
+package ru.itis.variaciones.core.utils;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 import java.util.Scanner;
 
-import lombok.Getter;
-import ru.itis.variaciones.models.CardModel;
-import ru.itis.variaciones.services.DeckService;
-import ru.itis.variaciones.services.UserService;
+import ru.itis.variaciones.core.services.DeckService;
+import ru.itis.variaciones.core.services.UserService;
 
 
 public class ContextUtil {

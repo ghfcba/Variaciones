@@ -1,4 +1,4 @@
-package ru.itis.variaciones.models;
+package ru.itis.variaciones.core.models;
 
 import lombok.Getter;
 import lombok.Setter;

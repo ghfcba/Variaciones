@@ -1,10 +1,10 @@
-package ru.itis.variaciones.services;
+package ru.itis.variaciones.core.services;
 
-import ru.itis.variaciones.enums.Suit;
-import ru.itis.variaciones.enums.Value;
-import ru.itis.variaciones.models.DeckModel;
-import ru.itis.variaciones.models.CardModel;
-import ru.itis.variaciones.models.PlayerModel;
+import ru.itis.variaciones.core.enums.Suit;
+import ru.itis.variaciones.core.enums.Value;
+import ru.itis.variaciones.core.models.DeckModel;
+import ru.itis.variaciones.core.models.CardModel;
+import ru.itis.variaciones.core.models.PlayerModel;
 
 import java.util.ArrayList;
 import java.util.List;

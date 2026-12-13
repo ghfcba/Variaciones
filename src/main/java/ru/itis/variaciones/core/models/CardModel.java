@@ -1,9 +1,9 @@
-package ru.itis.variaciones.models;
+package ru.itis.variaciones.core.models;
 
 import lombok.Getter;
 import lombok.Setter;
-import ru.itis.variaciones.enums.Suit;
-import ru.itis.variaciones.enums.Value;
+import ru.itis.variaciones.core.enums.Suit;
+import ru.itis.variaciones.core.enums.Value;
 
 @Getter
 @Setter

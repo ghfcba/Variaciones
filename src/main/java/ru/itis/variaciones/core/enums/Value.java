@@ -1,4 +1,4 @@
-package ru.itis.variaciones.enums;
+package ru.itis.variaciones.core.enums;
 
 public enum Value {
     TWO,

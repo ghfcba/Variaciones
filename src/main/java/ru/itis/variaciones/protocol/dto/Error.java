@@ -1,0 +1,8 @@
+package ru.itis.variaciones.protocol.dto;
+
+import lombok.Getter;
+
+@Getter
+public class Error {
+    private String error;
+}
