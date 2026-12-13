@@ -14,13 +14,25 @@ import java.util.Scanner;
 //Ты понимаешь, но ты не можешь писать
 
 public class DeckService {
-    public DeckModel generateDeckStandard(){
+    public DeckModel generateDeckExtended(){
         int count = 0;
         List<CardModel> cards = new ArrayList<>();
         for (Suit suit : Suit.values()) {
             for(Value value : Value.values()){
                 count+=1;
                 cards.add(new CardModel(suit,value));
+            }
+        }
+        return new DeckModel(count, cards);
+    }
+    public DeckModel generateDeckStandard(){
+        int count = 0;
+        Value[] values = Value.values();
+        List<CardModel> cards = new ArrayList<>();
+        for (Suit suit : Suit.values()) {
+            for(int idx = 4; idx < values.length; idx++){
+                count+=1;
+                cards.add(new CardModel(suit,values[idx]));
             }
         }
         return new DeckModel(count, cards);

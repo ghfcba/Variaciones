@@ -19,19 +19,8 @@ public class Main {
         PlayerModel playerModel = new PlayerModel(1, new ArrayList<CardModel>());
         PlayerModel player1 = new PlayerModel(2, new ArrayList<CardModel>());
         DeckModel deckModel = deckService.generateDeckStandard();
-        deckService.shuffleDeck(deckModel);
-        List<PlayerModel> players = new ArrayList<>();
-        players.add(playerModel);
-        players.add(player1);
-
-
-        DeckModel deck = deckService.generateDeckCustom(
-                new CardModel(Suit.SPADES, Value.ACE),
-                new CardModel(Suit.HEARTS, Value.SEVEN),
-                new CardModel(Suit.SPADES, Value.NINE)
-        );
-
-        deckService.startGame(players, deck);
-
+        for(CardModel card : deckModel.getCards()){
+            System.out.println(card);
+        }
     }
 }
