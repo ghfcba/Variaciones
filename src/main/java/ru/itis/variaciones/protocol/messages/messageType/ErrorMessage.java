@@ -1,14 +1,14 @@
 package ru.itis.variaciones.protocol.messages.messageType;
 
 import lombok.Getter;
-import ru.itis.variaciones.protocol.dto.Error;
+import ru.itis.variaciones.protocol.dto.ErrorState;
 import ru.itis.variaciones.protocol.messages.MessageType;
 
 @Getter
 public class ErrorMessage implements Message {
-    public final Error payload;
+    public final ErrorState payload;
 
-    public ErrorMessage(Error payload) {
+    public ErrorMessage(ErrorState payload) {
         this.payload = payload;
     }
 

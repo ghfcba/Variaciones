@@ -12,4 +12,12 @@ public class DrawCard {
         this.playerId = playerId;
         this.cardModel = cardModel;
     }
+
+    @Override
+    public String toString() {
+        return "DrawCard{" +
+                "playerId=" + playerId +
+                ", cardModel=" + cardModel +
+                '}';
+    }
 }

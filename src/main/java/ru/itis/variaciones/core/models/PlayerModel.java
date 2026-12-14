@@ -22,4 +22,12 @@ public class PlayerModel {
         this.userId = userId;
         this.hand = hand;
     }
+
+    @Override
+    public String toString() {
+        return "PlayerModel{" +
+                "userId=" + userId +
+                ", hand=" + hand +
+                '}';
+    }
 }

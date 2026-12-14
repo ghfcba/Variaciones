@@ -13,4 +13,11 @@ public class StartGame {
     public StartGame(List<PlayerModel> players) {
         this.players = new ArrayList<>(players);
     }
+
+    @Override
+    public String toString() {
+        return "StartGame{" +
+                "players=" + players +
+                '}';
+    }
 }

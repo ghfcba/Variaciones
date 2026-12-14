@@ -9,4 +9,11 @@ public class JoinGame {
     public JoinGame(int playersCount) {
         this.playersCount = playersCount;
     }
+
+    @Override
+    public String toString() {
+        return "JoinGame{" +
+                "playersCount=" + playersCount +
+                '}';
+    }
 }
