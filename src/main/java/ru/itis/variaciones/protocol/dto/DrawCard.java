@@ -5,6 +5,11 @@ import ru.itis.variaciones.core.models.CardModel;
 
 @Getter
 public class DrawCard {
-    private int playerId;
-    private CardModel cardModel;
+    private final int playerId;
+    private final CardModel cardModel;
+
+    public DrawCard(int playerId, CardModel cardModel) {
+        this.playerId = playerId;
+        this.cardModel = cardModel;
+    }
 }

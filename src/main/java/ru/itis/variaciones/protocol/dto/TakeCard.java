@@ -7,6 +7,11 @@ import java.util.List;
 
 @Getter
 public class TakeCard {
-    private List<CardModel> cardModel;
-    private int playerId;
+    private final List<CardModel> cardModel;
+    private final int playerId;
+
+    public TakeCard(List<CardModel> cardModel, int playerId) {
+        this.cardModel = cardModel;
+        this.playerId = playerId;
+    }
 }

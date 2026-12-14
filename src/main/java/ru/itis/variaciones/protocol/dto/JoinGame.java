@@ -4,5 +4,9 @@ import lombok.Getter;
 
 @Getter
 public class JoinGame {
-    private int playersCount;
+    private final int playersCount;
+
+    public JoinGame(int playersCount) {
+        this.playersCount = playersCount;
+    }
 }
