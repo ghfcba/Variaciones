@@ -15,12 +15,13 @@ public class PlayerModel {
         this.hand = hand;
     }
 
-    public PlayerModel() {
-    }
-
     public PlayerModel(int userId, List<CardModel> hand) {
         this.userId = userId;
         this.hand = hand;
+    }
+
+    public PlayerModel(int userId) {
+        this.userId = userId;
     }
 
     @Override

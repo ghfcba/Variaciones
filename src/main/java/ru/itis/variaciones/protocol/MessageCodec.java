@@ -37,12 +37,15 @@ public class MessageCodec {
         if (message instanceof TakeCardMessage takeCardMessage) {
             return enCodeTakeCard(takeCardMessage);
         }
+        if (message instanceof GameOverMessage gameOverMessage) {
+            return enCodeGameOver(gameOverMessage);
+        }
         throw new IllegalArgumentException();
     }
 
     public String enCodeDrawCard(DrawCardMessage message) {
         DrawCard payload = message.getPayload();
-        String line = "DRAW" + encodeDel + payload.getPlayerId() + encodeDel + payload.getCardModel().getSuit() + encodeDel + payload.getCardModel().getValue();
+        String line = "DRAW_CARD" + encodeDel + payload.getPlayerId() + encodeDel + payload.getCardModel().getSuit() + encodeDel + payload.getCardModel().getValue();
         return line;
     }
 
@@ -54,7 +57,7 @@ public class MessageCodec {
 
     public String enCodeGameState(GameStateMessage message) {
         GameState gameState = message.getPayload();
-        String line = "GAMESTATE" + encodeDel;
+        String line = "GAME_STATE" + encodeDel;
         List<PlayerModel> players = gameState.getPlayers();
         for(PlayerModel eachPLayer : players){
             line += eachPLayer.getUserId()+"/";
@@ -71,25 +74,25 @@ public class MessageCodec {
     }
 
     public String enCodeHandState(HandStateMessage message) {
-        String line = "HAND" + encodeDel + message.getPayload().getPlayerId() + encodeDel;
+        String line = "HAND_STATE" + encodeDel + message.getPayload().getPlayerId() + encodeDel;
         for(CardModel cardModel : message.getPayload().getCardsInHand()) {
             line += cardModel.getSuit() + ":" + cardModel.getValue() + ",";
         }
         return line;
     }
-//
+
     public String enCodeJoinGame(JoinGameMessage message) {
-        String line = "JOIN" + encodeDel + Integer.toString(message.getPayload().getPlayersCount());
+        String line = "JOIN_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayersCount());
         return line;
     }
 
     public String enCodeStartGame(StartGameMessage message) {
-        String line = "START" + encodeDel + Integer.toString(message.getPayload().getPlayers().size());
+        String line = "START_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayers().size());
         return line;
     }
 
     public String enCodeTakeCard(TakeCardMessage message) {
-        String line = "TAKE" + encodeDel;
+        String line = "TAKE_CARD" + encodeDel;
         for(CardModel cardModel : message.getPayload().getCardModel()) {
             line += cardModel.getSuit() + ":" + cardModel.getValue() + ",";
         }
@@ -98,29 +101,41 @@ public class MessageCodec {
 
     }
 
+    public String enCodeGameOver(GameOverMessage message) {
+        String line = "GAME_OVER" + encodeDel;
+        List<PlayerModel> winners = message.getPayload().getWinners();
+        for (PlayerModel player : winners) {
+            line += player.getUserId() + ",";
+        }
+        return line;
+    }
+
 
     public Message deCode(String line) {
         String[] arrayLine = line.split(decodeDel);
-        if (arrayLine[0].equals("DRAW")) {
+        if (arrayLine[0].equals("DRAW_CARD")) {
             return new DrawCardMessage(deCodeDraw(line));
         }
         if (arrayLine[0].equals("ERROR")) {
             return new ErrorMessage(deCodeError(line));
         }
-        if (arrayLine[0].equals("GAMESTATE")) {
+        if (arrayLine[0].equals("GAME_STATE")) {
             return new GameStateMessage(deCodeGameState(line));
         }
-        if (arrayLine[0].equals("HAND")) {
+        if (arrayLine[0].equals("HAND_STATE")) {
             return new HandStateMessage(deCodeHand(line));
         }
-        if (arrayLine[0].equals("JOIN")) {
+        if (arrayLine[0].equals("JOIN_GAME")) {
             return new JoinGameMessage(deCodeJoin(line));
         }
-        if (arrayLine[0].equals("START")) {
+        if (arrayLine[0].equals("START_GAME")) {
             return new StartGameMessage(deCodeStart(line));
         }
-        if (arrayLine[0].equals("TAKE")) {
+        if (arrayLine[0].equals("TAKE_CARD")) {
             return new TakeCardMessage(deCodeTake(line));
+        }
+        if (arrayLine[0].equals("GAME_OVER")) {
+            return new GameOverMessage(deCodeGameOver(line));
         }
         throw new IllegalArgumentException();
     }
@@ -131,7 +146,6 @@ public class MessageCodec {
         CardModel cardModel = new CardModel(suit,value);
         return new DrawCard(Integer.parseInt(lineArr[1]),cardModel);
     }
-    //ХуйUwUНЯЯЯЯЯЯЯ СОБАЧКА OwO
 
     public ErrorState deCodeError(String line){
         String[] lineArr = line.split(decodeDel);
@@ -176,7 +190,7 @@ public class MessageCodec {
         int lineArr = Integer.parseInt(line.split(decodeDel)[1]);
         List<PlayerModel> players = new ArrayList<>();
         for (int i = 1; i <= lineArr; i++) {
-            players.add(new PlayerModel(i, new ArrayList<CardModel>()));
+            players.add(new PlayerModel(i));
         }
         return new StartGame(players);
     }
@@ -191,4 +205,12 @@ public class MessageCodec {
         return new TakeCard(takeCard, Integer.parseInt(lineArr[2]));
     }
 
+    public GameOver deCodeGameOver(String line){
+        String[] lineArr = line.split(decodeDel);
+        List<PlayerModel> winners = new ArrayList<>();
+        for (String eachPlayer : lineArr[1].split(",")) {
+            winners.add(new PlayerModel(Integer.parseInt(eachPlayer)));
+        }
+        return new GameOver(winners);
+    }
 }
