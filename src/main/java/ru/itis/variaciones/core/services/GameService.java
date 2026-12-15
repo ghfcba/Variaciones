@@ -10,15 +10,15 @@ import java.util.List;
 
 public class GameService {
     DeckService deckService = (DeckService) ContextUtil.getMap().get("deckService");
-    public void startGame (List<PlayerModel> players, DeckModel deck) {
+    public void startGame(List<PlayerModel> players, DeckModel deck) {
         boolean flag = true;
-        DeckModel trumpesDeck = deckService.createTrumpDeck();
+        DeckModel trumpedDeck = deckService.createTrumpDeck();
 
         int cnt = 1;
 
         while (flag) {
             System.out.println("LOG: ROUND " + cnt);
-            round(players, deck, trumpesDeck);
+            round(players, deck, trumpedDeck);
             cnt++;
             if (deck.getCards().size() == 0) {
                 flag = handsCheck(players);
@@ -29,10 +29,10 @@ public class GameService {
     public void oneTurn(PlayerModel playerModel, DeckModel deck, DeckModel trumped){
         System.out.println("LOG: TRUMP AFTER BEGINNING OF THE ROUND");
         System.out.println(trumped);
-        if(playerModel.getHand().size()>0){
+        if (!playerModel.getHand().isEmpty()){
             handTurn(trumped,playerModel);
         }else{
-            if (deck.getCards().size() == 0){
+            if (deck.getCards().isEmpty()){
                 return;
             }
             CardModel cardModel = deck.getCards().get(0);

@@ -87,7 +87,7 @@ public class MessageCodec {
     }
 
     public String enCodeStartGame(StartGameMessage message) {
-        String line = "START_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayers().size());
+        String line = "START_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayers().size())+ encodeDel + message.getPayload().getDeckSize();
         return line;
     }
 
@@ -192,7 +192,8 @@ public class MessageCodec {
         for (int i = 1; i <= lineArr; i++) {
             players.add(new PlayerModel(i));
         }
-        return new StartGame(players);
+        int deckSize = Integer.parseInt(line.split(decodeDel)[2]);
+        return new StartGame(deckSize, players);
     }
     public TakeCard deCodeTake(String line){
         String[] lineArr = line.split(decodeDel);

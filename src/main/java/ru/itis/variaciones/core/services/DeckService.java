@@ -39,10 +39,6 @@ public class DeckService {
         return new DeckModel(count, cards);
     }
 
-    public DeckModel generateDeckCustom(CardModel... cards) {
-        return new DeckModel(cards.length, new ArrayList<>(List.of(cards)));
-    }
-
     public DeckModel shuffleDeck(DeckModel deckModel){
         int num = deckModel.getCount();
         List<CardModel> cards = deckModel.getCards();
