@@ -2,9 +2,8 @@ package ru.itis.variaciones.protocol.dto;
 
 import lombok.Getter;
 import ru.itis.variaciones.core.models.PlayerModel;
-import ru.itis.variaciones.server.DeckSize;
+import ru.itis.variaciones.core.enums.DeckSize;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Getter

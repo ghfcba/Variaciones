@@ -10,6 +10,7 @@ import java.util.List;
 
 public class GameService {
     DeckService deckService = (DeckService) ContextUtil.getMap().get("deckService");
+
     public void startGame(List<PlayerModel> players, DeckModel deck) {
         boolean flag = true;
         DeckModel trumpedDeck = deckService.createTrumpDeck();
@@ -71,9 +72,9 @@ public class GameService {
     public boolean handsCheck(List<PlayerModel> players) {
         List<Integer> freeHand = new ArrayList<>();
 
-        List<PlayerModel> playerForForEachEpta = new ArrayList<>(players);
+        List<PlayerModel> playerForForEach = new ArrayList<>(players);
 
-        for (PlayerModel player : playerForForEachEpta) {
+        for (PlayerModel player : playerForForEach) {
             if (player.getHand().size() == 0) {
                 freeHand.add(player.getUserId());
             }

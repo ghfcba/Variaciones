@@ -1,4 +1,4 @@
-package ru.itis.variaciones.server;
+package ru.itis.variaciones.core.enums;
 
 public enum DeckSize {
     STANDART,
