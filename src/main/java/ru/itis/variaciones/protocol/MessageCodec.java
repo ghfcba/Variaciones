@@ -1,5 +1,6 @@
 package ru.itis.variaciones.protocol;
 
+import ru.itis.variaciones.core.enums.DeckSize;
 import ru.itis.variaciones.core.enums.Suit;
 import ru.itis.variaciones.core.enums.Value;
 import ru.itis.variaciones.core.models.CardModel;
@@ -11,17 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MessageCodec {
-    String decodeDel  = "\\|";
+    String decodeDel = "\\|";
     String encodeDel = "|";
-    
 
-    public String enCode(Message message){
+
+    public String enCode(Message message) {
         if (message instanceof DrawCardMessage drawCardMessage) {
             return enCodeDrawCard(drawCardMessage);
         }
         if (message instanceof ErrorMessage errorMessage) {
             return enCodeError(errorMessage);
-       }
+        }
         if (message instanceof GameStateMessage gameStateMessage) {
             return enCodeGameState(gameStateMessage);
         }
@@ -59,23 +60,24 @@ public class MessageCodec {
         GameState gameState = message.getPayload();
         String line = "GAME_STATE" + encodeDel;
         List<PlayerModel> players = gameState.getPlayers();
-        for(PlayerModel eachPLayer : players){
-            line += eachPLayer.getUserId()+"/";
-            for(CardModel cardInHand : eachPLayer.getHand()){
+        for (PlayerModel eachPLayer : players) {
+            line += eachPLayer.getUserId() + "/";
+            for (CardModel cardInHand : eachPLayer.getHand()) {
                 line += cardInHand.getSuit() + ":" + cardInHand.getValue() + ",";
             }
-            line+="!";
+            line += "!";
         }
         line += encodeDel + gameState.getDeckCount()
                 + encodeDel + gameState.getTrumpedCount()
-                + encodeDel + gameState.getRound();
+                + encodeDel + gameState.getRound()
+                + gameState.getCurrentPlayerId();
         return line;
 //"ACTION"| pId/s:v,s:v,ect . pId/s:v,s:v,ect . pId/s:v,s:v,ect . ECT|DECKCNT|TRUMPCNT|ROUND
     }
 
     public String enCodeHandState(HandStateMessage message) {
         String line = "HAND_STATE" + encodeDel + message.getPayload().getPlayerId() + encodeDel;
-        for(CardModel cardModel : message.getPayload().getCardsInHand()) {
+        for (CardModel cardModel : message.getPayload().getCardsInHand()) {
             line += cardModel.getSuit() + ":" + cardModel.getValue() + ",";
         }
         return line;
@@ -87,16 +89,16 @@ public class MessageCodec {
     }
 
     public String enCodeStartGame(StartGameMessage message) {
-        String line = "START_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayers().size())+ encodeDel + message.getPayload().getDeckSize();
+        String line = "START_GAME" + encodeDel + Integer.toString(message.getPayload().getPlayers().size()) + encodeDel + message.getPayload().getDeckSize();
         return line;
     }
 
     public String enCodeTakeCard(TakeCardMessage message) {
         String line = "TAKE_CARD" + encodeDel;
-        for(CardModel cardModel : message.getPayload().getCardModel()) {
+        for (CardModel cardModel : message.getPayload().getCardModel()) {
             line += cardModel.getSuit() + ":" + cardModel.getValue() + ",";
         }
-        line+= encodeDel + message.getPayload().getPlayerId();
+        line += encodeDel + message.getPayload().getPlayerId();
         return line;
 
     }
@@ -139,74 +141,87 @@ public class MessageCodec {
         }
         throw new IllegalArgumentException();
     }
-    public DrawCard deCodeDraw(String line){
+
+    public DrawCard deCodeDraw(String line) {
         String[] lineArr = line.split(decodeDel);
         Suit suit = Suit.valueOf(lineArr[2]);
         Value value = Value.valueOf(lineArr[3]);
-        CardModel cardModel = new CardModel(suit,value);
-        return new DrawCard(Integer.parseInt(lineArr[1]),cardModel);
+        CardModel cardModel = new CardModel(suit, value);
+        return new DrawCard(Integer.parseInt(lineArr[1]), cardModel);
     }
 
-    public ErrorState deCodeError(String line){
+    public ErrorState deCodeError(String line) {
         String[] lineArr = line.split(decodeDel);
         return new ErrorState(lineArr[1]);
     }
-    public GameState deCodeGameState(String line){
+
+    public GameState deCodeGameState(String line) {
         String[] lineArr = line.split(decodeDel);
         String[] playersArr = lineArr[1].split("!");
         List<PlayerModel> players = new ArrayList<>();
-        for(String eachPlayer : playersArr){
-            String[] playerModelArr = eachPlayer.split("/");
+        for (String eachPlayer : playersArr) {
+            String[] playerModelArr = eachPlayer.split("/", 2);
             int playerId = Integer.parseInt(playerModelArr[0]);
-            String[] splitForEachCard = playerModelArr[1].split(",");
             List<CardModel> cardsInHand = new ArrayList<>();
-            for(String str : splitForEachCard){
-                String[] card = str.split(":");
-                cardsInHand.add(new CardModel(Suit.valueOf(card[0]), Value.valueOf(card[1])));
+
+            if (!playerModelArr[1].isEmpty()) {
+                for (String cardText : playerModelArr[1].split(",")) {
+                    String[] card = cardText.split(":");
+                    cardsInHand.add(new CardModel(
+                            Suit.valueOf(card[0]),
+                            Value.valueOf(card[1])
+                    ));
+                }
             }
             players.add(new PlayerModel(playerId, cardsInHand));
         }
         int deckCount = Integer.parseInt(lineArr[2]);
         int trumpedCount = Integer.parseInt(lineArr[3]);
         int round = Integer.parseInt(lineArr[4]);
-        return new GameState(players, deckCount, trumpedCount, round);
+        int currentPlayerId = Integer.parseInt(lineArr[5]);
+        return new GameState(players, deckCount, trumpedCount, round, currentPlayerId);
     }
-    public HandState deCodeHand(String line){
+
+    public HandState deCodeHand(String line) {
         String[] lineArr = line.split(decodeDel);
         String[] splitForEachCard = lineArr[2].split(",");
         List<CardModel> cardsInHand = new ArrayList<>();
-        for(String str : splitForEachCard){
+        for (String str : splitForEachCard) {
             String[] card = str.split(":");
             cardsInHand.add(new CardModel(Suit.valueOf(card[0]), Value.valueOf(card[1])));
         }
         return new HandState(Integer.parseInt(lineArr[1]), cardsInHand);
 
     }
-    public JoinGame deCodeJoin(String line){
+
+    public JoinGame deCodeJoin(String line) {
         String[] lineArr = line.split(decodeDel);
         return new JoinGame(Integer.parseInt(lineArr[1]));
     }
-    public StartGame deCodeStart(String line){
+
+    public StartGame deCodeStart(String line) {
         int lineArr = Integer.parseInt(line.split(decodeDel)[1]);
         List<PlayerModel> players = new ArrayList<>();
         for (int i = 1; i <= lineArr; i++) {
             players.add(new PlayerModel(i));
         }
-        int deckSize = Integer.parseInt(line.split(decodeDel)[2]);
+        DeckSize deckSize = DeckSize.valueOf(line.split(decodeDel)[2]);
         return new StartGame(deckSize, players);
     }
-    public TakeCard deCodeTake(String line){
+
+
+    public TakeCard deCodeTake(String line) {
         String[] lineArr = line.split(decodeDel);
         String[] splitForEachCard = lineArr[1].split(",");
         List<CardModel> takeCard = new ArrayList<>();
-        for(String str : splitForEachCard){
+        for (String str : splitForEachCard) {
             String[] card = str.split(":");
             takeCard.add(new CardModel(Suit.valueOf(card[0]), Value.valueOf(card[1])));
         }
         return new TakeCard(takeCard, Integer.parseInt(lineArr[2]));
     }
 
-    public GameOver deCodeGameOver(String line){
+    public GameOver deCodeGameOver(String line) {
         String[] lineArr = line.split(decodeDel);
         List<PlayerModel> winners = new ArrayList<>();
         for (String eachPlayer : lineArr[1].split(",")) {

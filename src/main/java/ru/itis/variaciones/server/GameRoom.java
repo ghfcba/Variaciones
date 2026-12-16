@@ -6,14 +6,8 @@ import ru.itis.variaciones.core.models.PlayerModel;
 import ru.itis.variaciones.core.services.DeckService;
 import ru.itis.variaciones.core.services.GameService;
 import ru.itis.variaciones.core.utils.ContextUtil;
-import ru.itis.variaciones.protocol.dto.ErrorState;
-import ru.itis.variaciones.protocol.dto.JoinGame;
-import ru.itis.variaciones.protocol.dto.StartGame;
-import ru.itis.variaciones.protocol.dto.TakeCard;
-import ru.itis.variaciones.protocol.messages.messageType.ErrorMessage;
-import ru.itis.variaciones.protocol.messages.messageType.JoinGameMessage;
-import ru.itis.variaciones.protocol.messages.messageType.StartGameMessage;
-import ru.itis.variaciones.protocol.messages.messageType.TakeCardMessage;
+import ru.itis.variaciones.protocol.dto.*;
+import ru.itis.variaciones.protocol.messages.messageType.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -101,12 +95,20 @@ public class GameRoom {
             currentPlayerIndex = 0;
             round++;
         }
-
         int nextPlayerId = players.get(currentPlayerIndex).getUserId();
     }
 
-    //вышел из игры
-    //
+    private void broadcastGameState() {
+        List<PlayerModel> publicPlayers = new ArrayList<>();
+
+        for (PlayerModel player : players) {
+            publicPlayers.add(new PlayerModel(player.getUserId(), new ArrayList<>()));
+        }
+
+        int currentPlayerId = players.get(currentPlayerIndex).getUserId();
+        GameState state = new GameState(publicPlayers, deck.getCards().size(), trump.getCards().size(), round, currentPlayerId);
+        sender.broadcast(new GameStateMessage(state));
+    }
 
     public synchronized void sendError(String error) {
         sender.broadcast(new ErrorMessage(new ErrorState(error)));
