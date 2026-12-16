@@ -31,7 +31,6 @@ public class GameRoom {
     }
 
 //методы гейрум под ситуэцшн
-    //зашел в лобби
     public synchronized void enteredToTheRoom(){
         if (players.size() > 3) {
             sendError("Нет места в лобби!!! КЫШ");
@@ -63,6 +62,7 @@ public class GameRoom {
         round = 1;
         gameStarted = true;
         sender.broadcast(new StartGameMessage(new StartGame(deckSize, players)));
+        broadcastGameState();
     }
 
     public synchronized void playCard(int playerId) {
@@ -88,14 +88,42 @@ public class GameRoom {
             );
             sender.sendTo(player.getUserId(), new TakeCardMessage(payload));
         }
-
+        sendHandState(player);
         currentPlayerIndex++;
-
         if (currentPlayerIndex == players.size()) {
             currentPlayerIndex = 0;
             round++;
         }
-        int nextPlayerId = players.get(currentPlayerIndex).getUserId();
+        broadcastGameState();
+    }
+
+    private void sendHandState(PlayerModel player) {
+        HandState state = new HandState(
+                player.getUserId(),
+                new ArrayList<>(player.getHand())
+        );
+        sender.sendTo(player.getUserId(), new HandStateMessage(state));
+    }
+
+    public synchronized void leaveRoom(int playerId) {
+        boolean removed = players.removeIf(player -> player.getUserId() == playerId);
+        if (!removed) {
+            return;
+        }
+
+        if (gameStarted) {
+            gameStarted = false;
+            players.forEach(player -> player.getHand().clear());
+            sendError("Игрок вышел. Партия остановлена.");
+        }
+
+        sender.broadcast(new JoinGameMessage(new JoinGame(players.size())));
+    }
+
+    private void finishGame(List<PlayerModel> winners) {
+        gameStarted = false;
+        sender.broadcast(new GameOverMessage(new GameOver(new ArrayList<>(winners))));
+        players.forEach(player -> player.getHand().clear());
     }
 
     private void broadcastGameState() {

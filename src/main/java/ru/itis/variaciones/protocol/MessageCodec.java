@@ -70,7 +70,7 @@ public class MessageCodec {
         line += encodeDel + gameState.getDeckCount()
                 + encodeDel + gameState.getTrumpedCount()
                 + encodeDel + gameState.getRound()
-                + gameState.getCurrentPlayerId();
+                + encodeDel + gameState.getCurrentPlayerId();
         return line;
 //"ACTION"| pId/s:v,s:v,ect . pId/s:v,s:v,ect . pId/s:v,s:v,ect . ECT|DECKCNT|TRUMPCNT|ROUND
     }
