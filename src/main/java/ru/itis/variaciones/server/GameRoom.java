@@ -29,7 +29,7 @@ public class GameRoom {
     DeckService deckService = (DeckService) ContextUtil.getMap().get("deckService");
     GameService gameService = (GameService) ContextUtil.getMap().get("gameService");
     private MessageSender sender;
-    private boolean gameStarted = true;
+    private boolean gameStarted = false;
 
     public GameRoom(GameService gameService, MessageSender sender) {
         this.gameService = gameService;
@@ -51,7 +51,10 @@ public class GameRoom {
             sendError("Неверное количество игроков -_-");
             return;
         }
-        if (gameStarted) {
+        if (!gameStarted) {
+            return;
+        }
+        if (deckSize == null) {
             return;
         }
         if (deckSize.equals(DeckSize.STANDART)) {
@@ -59,9 +62,6 @@ public class GameRoom {
         }
         if (deckSize.equals(DeckSize.EXTENDED)) {
             deck = deckService.generateDeckExtended();
-        }
-        if (deckSize == null) {
-            return;
         }
         deckService.shuffleDeck(deck);
         trump = deckService.createTrumpDeck();
@@ -71,16 +71,15 @@ public class GameRoom {
         sender.broadcast(new StartGameMessage(new StartGame(deckSize, players)));
     }
 
-    public synchronized void playCard(int currentPlayerIndex) {
+    public synchronized void playCard(int playerId) {
+        if (gameStarted) {
+            sendError("Игра не началась");
+            return;
+        }
         if (deck.getCards().size() <= 0) {
             sendError("В колоде не осталось карт!!!");
         }
-        if (players.get(currentPlayerIndex).getHand().size() > 0) {
-            gameService.handTurn();
-        } else {
-
-        }
-        gameService.oneTurn(players.get(currentPlayerIndex), deck, trump);
+        gameService.oneTurn(players.get(playerId), deck, trump);
         sender.broadcast(new TakeCardMessage(new TakeCard(deck.getCards(), players.get(currentPlayerIndex).getUserId())));
     }
 
