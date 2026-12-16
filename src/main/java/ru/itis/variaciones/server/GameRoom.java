@@ -23,7 +23,7 @@ public class GameRoom {
     private DeckModel trump = new DeckModel(0, new ArrayList<>());
     private final List<PlayerModel> players = new ArrayList<>();
     private int round;
-    private int currentPlayerIndex;
+    private int currentPlayerIndex = 0;
     private DeckSize deckSize;
     ContextUtil contextUtil = new ContextUtil();
     DeckService deckService = (DeckService) ContextUtil.getMap().get("deckService");
@@ -46,12 +46,12 @@ public class GameRoom {
         players.add(new PlayerModel(players.size()+1, new ArrayList<>()));
         sender.broadcast(new JoinGameMessage(new JoinGame(players.size())));
     }
-    public synchronized void startGame(){
+    public synchronized void startGame(DeckSize deckSize){
         if (players.size() < 2 || players.size() > 4) {
             sendError("Неверное количество игроков -_-");
             return;
         }
-        if (!gameStarted) {
+        if (gameStarted) {
             return;
         }
         if (deckSize == null) {
@@ -72,15 +72,37 @@ public class GameRoom {
     }
 
     public synchronized void playCard(int playerId) {
-        if (gameStarted) {
+        if (!gameStarted) {
             sendError("Игра не началась");
             return;
         }
-        if (deck.getCards().size() <= 0) {
-            sendError("В колоде не осталось карт!!!");
+
+        PlayerModel player = players.get(currentPlayerIndex);
+
+        if (player.getUserId() != playerId) {
+            sendError("Руки под стол, не твой ход чмо");
+            return;
         }
-        gameService.oneTurn(players.get(playerId), deck, trump);
-        sender.broadcast(new TakeCardMessage(new TakeCard(deck.getCards(), players.get(currentPlayerIndex).getUserId())));
+
+        boolean handWasEmpty = player.getHand().isEmpty();
+        gameService.oneTurn(player, deck, trump);
+
+        if (handWasEmpty && !player.getHand().isEmpty()) {
+            TakeCard payload = new TakeCard(
+                    new ArrayList<>(player.getHand()),
+                    player.getUserId()
+            );
+            sender.sendTo(player.getUserId(), new TakeCardMessage(payload));
+        }
+
+        currentPlayerIndex++;
+
+        if (currentPlayerIndex == players.size()) {
+            currentPlayerIndex = 0;
+            round++;
+        }
+
+        int nextPlayerId = players.get(currentPlayerIndex).getUserId();
     }
 
     //вышел из игры
