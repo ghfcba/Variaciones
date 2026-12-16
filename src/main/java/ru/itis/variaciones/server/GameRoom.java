@@ -39,6 +39,7 @@ public class GameRoom {
         players.add(new PlayerModel(players.size()+1, new ArrayList<>()));
         sender.broadcast(new JoinGameMessage(new JoinGame(players.size())));
     }
+
     public synchronized void startGame(DeckSize deckSize){
         if (players.size() < 2 || players.size() > 4) {
             sendError("Неверное количество игроков -_-");
@@ -92,6 +93,13 @@ public class GameRoom {
         currentPlayerIndex++;
         if (currentPlayerIndex == players.size()) {
             currentPlayerIndex = 0;
+            if (deck.getCards().isEmpty()) {
+                List<PlayerModel> winners = gameService.checkGameResult(players);
+                if (winners != null) {
+                    finishGame(winners);
+                    return;
+                }
+            }
             round++;
         }
         broadcastGameState();

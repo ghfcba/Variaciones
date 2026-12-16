@@ -69,6 +69,7 @@ public class GameService {
         playerModel.setHand(handPlayer);
     }
 
+
     public boolean handsCheck(List<PlayerModel> players) {
         List<Integer> freeHand = new ArrayList<>();
 
@@ -90,5 +91,25 @@ public class GameService {
             return false;
         }
         return true;
+    }
+
+    public List<PlayerModel> checkGameResult(List<PlayerModel> players) {
+        List<PlayerModel> freeHand = new ArrayList<>();
+
+        for (PlayerModel player : players) {
+            if (player.getHand().isEmpty()) {
+                freeHand.add(player);
+            }
+        }
+
+        if (freeHand.size() == players.size()) {
+            return new ArrayList<>();
+        }
+
+        if (freeHand.size() + 1 == players.size()) {
+            return freeHand;
+        }
+
+        return null;
     }
 }

@@ -183,15 +183,19 @@ public class MessageCodec {
     }
 
     public HandState deCodeHand(String line) {
-        String[] lineArr = line.split(decodeDel);
-        String[] splitForEachCard = lineArr[2].split(",");
+        String[] lineArr = line.split(decodeDel, -1);
         List<CardModel> cardsInHand = new ArrayList<>();
-        for (String str : splitForEachCard) {
-            String[] card = str.split(":");
-            cardsInHand.add(new CardModel(Suit.valueOf(card[0]), Value.valueOf(card[1])));
+        if (!lineArr[2].isEmpty()) {
+            String[] splitForEachCard = lineArr[2].split(",");
+            for (String str : splitForEachCard) {
+                String[] card = str.split(":");
+                cardsInHand.add(new CardModel(
+                        Suit.valueOf(card[0]),
+                        Value.valueOf(card[1])
+                ));
+            }
         }
         return new HandState(Integer.parseInt(lineArr[1]), cardsInHand);
-
     }
 
     public JoinGame deCodeJoin(String line) {
@@ -222,10 +226,12 @@ public class MessageCodec {
     }
 
     public GameOver deCodeGameOver(String line) {
-        String[] lineArr = line.split(decodeDel);
+        String[] lineArr = line.split(decodeDel, -1);
         List<PlayerModel> winners = new ArrayList<>();
-        for (String eachPlayer : lineArr[1].split(",")) {
-            winners.add(new PlayerModel(Integer.parseInt(eachPlayer)));
+        if (!lineArr[1].isEmpty()) {
+            for (String eachPlayer : lineArr[1].split(",")) {
+                winners.add(new PlayerModel(Integer.parseInt(eachPlayer)));
+            }
         }
         return new GameOver(winners);
     }
