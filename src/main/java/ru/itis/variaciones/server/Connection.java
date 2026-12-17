@@ -4,7 +4,6 @@ import ru.itis.variaciones.protocol.MessageCodec;
 import ru.itis.variaciones.protocol.messages.messageType.Message;
 
 import java.io.*;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
@@ -20,7 +19,7 @@ public class Connection implements Closeable {
         this.writer = new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8);
     }
 
-    public synchronized Message read() throws IOException {
+    public Message read() throws IOException {
         String line = reader.readLine();
         if (line == null) {
             return null;

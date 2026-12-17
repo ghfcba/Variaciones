@@ -1,5 +1,6 @@
 package ru.itis.variaciones.server;
 
+import lombok.Getter;
 import ru.itis.variaciones.core.enums.DeckSize;
 import ru.itis.variaciones.core.models.DeckModel;
 import ru.itis.variaciones.core.models.PlayerModel;
@@ -12,18 +13,20 @@ import ru.itis.variaciones.protocol.messages.messageType.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class GameRoom {
     private DeckModel deck = new DeckModel(0, new ArrayList<>());
     private DeckModel trump = new DeckModel(0, new ArrayList<>());
     private final List<PlayerModel> players = new ArrayList<>();
     private int round;
-    private int currentPlayerIndex = 0;
     private DeckSize deckSize;
     ContextUtil contextUtil = new ContextUtil();
     DeckService deckService = (DeckService) ContextUtil.getMap().get("deckService");
     GameService gameService = (GameService) ContextUtil.getMap().get("gameService");
     private MessageSender sender;
     private boolean gameStarted = false;
+    private int nextPlayerId = 1;
+    private int currentPlayerIndex = 0;
 
     public GameRoom(GameService gameService, MessageSender sender) {
         this.gameService = gameService;
@@ -31,13 +34,15 @@ public class GameRoom {
     }
 
 //методы гейрум под ситуэцшн
-    public synchronized void enteredToTheRoom(){
+    public synchronized int enteredToTheRoom(){
         if (players.size() > 3) {
             sendError("Нет места в лобби!!! КЫШ");
-            return;
+            return -1;
         }
-        players.add(new PlayerModel(players.size()+1, new ArrayList<>()));
+        int playerId = nextPlayerId++;
+        players.add(new PlayerModel(playerId, new ArrayList<>()));
         sender.broadcast(new JoinGameMessage(new JoinGame(players.size())));
+        return playerId;
     }
 
     public synchronized void startGame(DeckSize deckSize){
