@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" styleClass="room" stylesheets="@../css/menu.css">
+    <children>
+        <Pane styleClass="room-frame" mouseTransparent="true"/>
+        <BorderPane styleClass="table-layout">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <Button text="Выйти" onAction="#leaveTable"/>
+                    <Label fx:id="roundLabel" styleClass="subtle"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="deckCount" styleClass="subtle"/>
+                    <Label fx:id="pileCount" styleClass="subtle"/>
+                </HBox>
+            </top>
+            <center>
+                <BorderPane styleClass="table-field">
+                    <top>
+                        <HBox fx:id="opponents" alignment="CENTER" spacing="52"/>
+                    </top>
+                    <center>
+                        <StackPane>
+                            <Pane fx:id="circle"/>
+                            <VBox alignment="CENTER" spacing="8" mouseTransparent="true" maxWidth="180" maxHeight="174">
+                                <StackPane fx:id="pile" minHeight="95" alignment="CENTER"/>
+                                <Label text="Стопка" styleClass="subtle"/>
+                            </VBox>
+                        </StackPane>
+                    </center>
+                </BorderPane>
+            </center>
+            <bottom>
+                <VBox spacing="9">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Твоя рука"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="turnStatus" styleClass="turn-label"/>
+                        <Button fx:id="turnButton" text="Ход" onAction="#playTurn" styleClass="primary"/>
+                    </HBox>
+                    <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                                prefViewportHeight="98" styleClass="hand-scroll">
+                        <content>
+                            <HBox fx:id="hand" alignment="CENTER_LEFT" spacing="9" styleClass="hand"/>
+                        </content>
+                    </ScrollPane>
+                </VBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</StackPane>

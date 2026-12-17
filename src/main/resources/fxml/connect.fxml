@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" styleClass="room" stylesheets="@../css/menu.css">
+    <children>
+        <Pane styleClass="room-frame" mouseTransparent="true"/>
+        <VBox spacing="16" styleClass="panel" maxWidth="680" maxHeight="460">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Подключение" styleClass="screen-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+<!--                <Button text="Обновить" onAction="#refreshRooms"/>-->
+            </HBox>
+            <Label text="Комнаты в локальной сети" styleClass="subtle"/>
+            <ListView fx:id="rooms" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="connectStatus" wrapText="true" styleClass="subtle"/>
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button text="Назад" onAction="#showMenu"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="joinButton" text="Войти" onAction="#joinRoom" styleClass="primary"/>
+            </HBox>
+        </VBox>
+    </children>
+</StackPane>

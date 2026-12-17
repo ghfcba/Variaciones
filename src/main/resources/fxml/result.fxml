@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" styleClass="room" stylesheets="@../css/menu.css">
+    <children>
+        <Pane styleClass="room-frame" mouseTransparent="true"/>
+        <VBox alignment="CENTER" spacing="18" styleClass="panel result-panel" maxWidth="530" maxHeight="490">
+            <Label fx:id="resultTitle" styleClass="result-title"/>
+            <Label fx:id="resultDetail" styleClass="subtle" wrapText="true"/>
+            <VBox fx:id="resultScores" spacing="7" maxWidth="330"/>
+            <Button text="В меню" onAction="#showMenu" styleClass="primary" minWidth="170"/>
+        </VBox>
+    </children>
+</StackPane>

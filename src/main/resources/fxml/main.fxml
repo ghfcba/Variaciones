@@ -1,34 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="../css/menu.css" styleClass="menu-background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Pane layoutX="294.0" layoutY="100.0" prefHeight="200.0" prefWidth="200.0" />
-      <PointLight color="CHARTREUSE" layoutX="211.0" layoutY="170.0" lightOn="true" />
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="16.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
-         <children>
-            <Label alignment="CENTER" contentDisplay="RIGHT" prefHeight="46.0" prefWidth="280.0" style="-fx-text-fill: #F4E9D1;" text="Variationes" textAlignment="CENTER">
-               <font>
-                  <Font name="Impact" size="48.0" />
-               </font>
-            </Label>
-            <Button fx:id="createButton" mnemonicParsing="false" prefHeight="46.0" prefWidth="280.0" style="-fx-background-color: #ac1212;" text="Создать игру" textFill="#f4e9d1">
-               <font>
-                  <Font name="Impact" size="18.0" />
-               </font></Button>
-            <Button fx:id="joinButton" mnemonicParsing="false" prefHeight="46.0" prefWidth="280.0" style="-fx-background-color: #102D25;" text="Подключиться" textFill="#f4e9d1">
-               <font>
-                  <Font name="Impact" size="18.0" />
-               </font></Button>
-            <Button fx:id="leaveButton" mnemonicParsing="false" prefHeight="46.0" prefWidth="280.0" style="-fx-background-color: #102D25;" text="Выход" textFill="#f4e9d1">
-               <font>
-                  <Font name="Impact" size="18.0" />
-               </font></Button>
-         </children>
-      </VBox>
-   </children>
-</AnchorPane>
+<StackPane fx:id="menuRoot" xmlns:fx="http://javafx.com/fxml/1" styleClass="room" stylesheets="@../css/menu.css">
+    <children>
+        <Pane styleClass="room-frame" mouseTransparent="true"/>
+        <VBox fx:id="menuPanel" alignment="CENTER" spacing="14" maxWidth="430" maxHeight="520" styleClass="menu">
+            <ImageView fx:id="menuCards" fitWidth="285" preserveRatio="true" smooth="true" mouseTransparent="true"/>
+            <Label text="Variaciones" styleClass="menu-title"/>
+            <HBox alignment="CENTER" spacing="12" styleClass="ornament">
+                <Region styleClass="rule" HBox.hgrow="ALWAYS"/>
+                <Label text="◆"/>
+                <Region styleClass="rule" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Button text="Создать игру" onAction="#createRoom" maxWidth="Infinity" styleClass="primary"/>
+            <Button text="Подключиться" onAction="#showConnect" maxWidth="Infinity"/>
+            <Button text="Выход" onAction="#quit" maxWidth="Infinity"/>
+        </VBox>
+    </children>
+</StackPane>

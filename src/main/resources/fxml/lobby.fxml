@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" styleClass="room" stylesheets="@../css/menu.css">
+    <children>
+        <Pane styleClass="room-frame" mouseTransparent="true"/>
+        <VBox spacing="16" styleClass="panel" maxWidth="650" maxHeight="530">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Лобби" styleClass="screen-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lobbyCount" styleClass="subtle"/>
+            </HBox>
+            <VBox fx:id="seats" spacing="8"/>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Колода"/>
+                <ChoiceBox fx:id="deckChoice" prefWidth="146"/>
+                <Region HBox.hgrow="ALWAYS"/>
+<!--                <Button text="Добавить игрока" fx:id="demoPlayerButton" onAction="#addPreviewPlayer"/>-->
+            </HBox>
+            <Label fx:id="lobbyStatus" wrapText="true" styleClass="subtle"/>
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button text="Выйти" onAction="#showMenu"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="startButton" text="Начать игру" onAction="#startGame" styleClass="primary"/>
+            </HBox>
+        </VBox>
+    </children>
+</StackPane>

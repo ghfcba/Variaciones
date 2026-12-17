@@ -1,6 +1,226 @@
-.menu-background {
-    -fx-background-image: src("C:\Users\MSI\IdeaProjects\Variaciones\src\main\resources\images\menu-bg.jpg");
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center;
-    -fx-background-size: 100% 100%;
+.root {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-text-fill: #f0dfb8;
+}
+
+.room {
+    -fx-background-color: #122c23;
+    -fx-background-image: url("../images/green-felt.png");
+    -fx-background-repeat: repeat;
+    -fx-background-position: left top;
+    -fx-padding: 25px;
+}
+
+.room-frame {
+    -fx-border-color: #786846;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.label {
+    -fx-text-fill: #f0dfb8;
+}
+
+.subtle {
+    -fx-text-fill: #cabb94;
+}
+
+.menu {
+    -fx-padding: 20px 34px 32px;
+}
+
+.menu-title {
+    -fx-font-family: "Serif";
+    -fx-font-size: 55px;
+    -fx-text-fill: #f2dfb6;
+}
+
+.ornament {
+    -fx-padding: 0 42px 12px;
+}
+
+.ornament .label {
+    -fx-text-fill: #b56252;
+}
+
+.rule {
+    -fx-background-color: #aa8b52;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+.screen-title, .result-title {
+    -fx-font-family: "Serif";
+    -fx-font-size: 36px;
+}
+
+.result-title {
+    -fx-font-size: 43px;
+}
+
+.panel {
+    -fx-background-color: #182f27;
+    -fx-background-radius: 5;
+    -fx-border-color: #665b40;
+    -fx-border-radius: 5;
+    -fx-padding: 27px 30px;
+}
+
+.result-panel {
+    -fx-padding: 32px 38px;
+}
+
+.button, .choice-box {
+    -fx-background-color: #173a2d;
+    -fx-background-radius: 5;
+    -fx-border-color: #8e7c56;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-text-fill: #f4e4bc;
+    -fx-padding: 8px 17px;
+    -fx-cursor: hand;
+}
+
+.button:hover, .choice-box:hover {
+    -fx-background-color: #24503d;
+    -fx-border-color: #c2aa7c;
+}
+
+.button:focused, .choice-box:focused, .list-view:focused {
+    -fx-border-color: #ffe0a2;
+}
+
+.button:disabled {
+    -fx-opacity: 0.53;
+}
+
+.primary {
+    -fx-background-color: #582833;
+    -fx-border-color: #a99267;
+}
+
+.primary:hover {
+    -fx-background-color: #6b3540;
+}
+
+.menu .button {
+    -fx-min-height: 45px;
+    -fx-font-size: 18px;
+}
+
+.choice-box .context-menu {
+    -fx-background-color: #15362a;
+}
+
+.choice-box .menu-item:focused {
+    -fx-background-color: #743040;
+}
+
+.list-view, .hand-scroll, .hand-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.list-view {
+    -fx-border-color: #705c38;
+    -fx-border-radius: 4;
+    -fx-padding: 4;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f0dfb8;
+    -fx-padding: 10px 12px;
+}
+
+.list-cell:filled:selected, .list-cell:filled:hover {
+    -fx-background-color: #2b4938;
+}
+
+.seat {
+    -fx-background-color: #1b382b;
+    -fx-background-radius: 5;
+    -fx-padding: 8px 12px;
+}
+
+.table-layout {
+    -fx-padding: 15px 20px 12px;
+}
+
+.table-field {
+    -fx-padding: 14px 0 5px;
+}
+
+.turn-label {
+    -fx-text-fill: #f3cb83;
+    -fx-font-size: 17px;
+}
+
+.opponent-count {
+    -fx-text-fill: #c7b180;
+    -fx-font-size: 12px;
+}
+
+.card-back {
+    -fx-background-color: #632f37;
+    -fx-border-color: #c1a577;
+    -fx-border-width: 1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.card-back .label {
+    -fx-text-fill: #dec088;
+    -fx-font-size: 12px;
+}
+
+.card-face, .button.hand-card {
+    -fx-background-color: #eedeb7;
+    -fx-background-radius: 5;
+    -fx-border-color: #c9ab70;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+}
+
+.card-face .label, .button.hand-card {
+    -fx-text-fill: #222b24;
+    -fx-font-size: 20px;
+}
+
+.card-face.red-card .label, .button.hand-card.red-card {
+    -fx-text-fill: #802c36;
+}
+
+.button.hand-card {
+    -fx-padding: 0;
+}
+
+.button.hand-card:focused, .button.hand-card:selected {
+    -fx-border-color: #faffb8;
+    -fx-border-width: 2;
+    -fx-background-color: #fff0c8;
+}
+
+.pile-empty {
+    -fx-border-color: #bea06c;
+    -fx-border-style: dashed;
+    -fx-border-radius: 6;
+}
+
+.hand {
+    -fx-padding: 5px 2px 6px;
+}
+
+.scroll-bar, .scroll-bar .track,
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: #182f27;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #625a43;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow, .choice-box .arrow {
+    -fx-background-color: #d3c4a0;
 }
