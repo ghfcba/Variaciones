@@ -1,6 +1,7 @@
 package ru.itis.variaciones.server;
 
 import ru.itis.variaciones.protocol.MessageCodec;
+import ru.itis.variaciones.protocol.ProtocolException;
 import ru.itis.variaciones.protocol.messages.messageType.Message;
 
 import java.io.*;
@@ -24,11 +25,22 @@ public class Connection implements Closeable {
         if (line == null) {
             return null;
         }
-        return messageCodec.deCode(line);
+        try {
+            return messageCodec.deCode(line);
+        } catch (ProtocolException e) {
+            throw new IOException("Некорректное сообщение: " + e.getMessage(), e);
+        }
     }
 
     public synchronized void write(Message msg) throws IOException {
-        writer.write(messageCodec.enCode(msg));
+        String encoded;
+        try {
+            encoded = messageCodec.enCode(msg);
+        } catch (ProtocolException e) {
+            throw new IOException("Не удалось закодировать сообщение: " + e.getMessage(), e);
+        }
+        writer.write(encoded);
+        writer.write('\n');
         writer.flush();
     }
 

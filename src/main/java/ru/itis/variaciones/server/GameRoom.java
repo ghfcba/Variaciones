@@ -33,7 +33,6 @@ public class GameRoom {
         this.sender = sender;
     }
 
-//методы гейрум под ситуэцшн
     public synchronized int enteredToTheRoom(){
         if (players.size() > 3) {
             sendError("Нет места в лобби!!! КЫШ");

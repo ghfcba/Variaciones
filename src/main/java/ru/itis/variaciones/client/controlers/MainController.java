@@ -39,7 +39,7 @@ public class MainController {
 
      @FXML
     public void showConnect() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/connect.fxml"))
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/connect.fxml"));
     }
 
     @FXML

@@ -6,7 +6,6 @@ public enum MessageType {
     START_GAME,
     GAME_OVER,
     ERROR,
-    DRAW_CARD,
     TAKE_CARD,
     JOIN_GAME;
 }

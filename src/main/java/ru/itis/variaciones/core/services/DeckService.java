@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
-//Ты понимаешь, но ты не можешь писать
 
 public class DeckService {
     public DeckModel generateDeckExtended(){
